@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr" data-cmyk="k">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="LU-1lhM4pSTDLKlZqp0ZvLoZuRCq7JuAEBbdwfKG7E8" />
+    <title>Serbest Meslek Makbuzu Hesaplama</title>
+
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Avukatlık Serbest Meslek Makbuzu Hesaplama">
+    <meta property="og:description" content="Avukatlar, şirketler ve kurumlara yönelik düzenlenecek serbest meslek makbuzu hesaplama robotudur. KDV, stopaj ve tevkifata göre farklı senaryolarda hesaplama yapar.">
+    <meta property="og:url" content="https://ensar-isik.github.io/smm-hesaplama/">
+    <meta property="og:site_name" content="Serbest Meslek Makbuzu Hesaplama">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>➕</text></svg>">
+    <link rel="stylesheet" href="style.css?v=4">
+    <script src="script.js?v=4" defer></script>
+</head>
+<body>
+
+<div class="container" id="makbuzTablo">
+    <header class="site-header">
+        <div>
+            <h1>SERBEST MESLEK MAKBUZU HESAPLAMA</h1>
+            <p>ÖZELLİKLE AVUKATLAR VE KURUMLAR İÇİN</p>
+        </div>
+        <a href="https://ensar-isik.github.io/borc-hesaplama/" class="capraz-link no-print">Borç Hesaplama Robotu ➔</a>
+    </header>
+
+    <div class="sutunlar">
+        <div class="sutun">
+            <label for="tarih">TARİH</label>
+            <input type="date" id="tarih">
+
+            <label for="musteri">ÜNVANI</label>
+            <input type="text" id="musteri" placeholder="İsim giriniz...">
+
+            <label for="aciklama">AÇIKLAMA</label>
+            <textarea id="aciklama" placeholder="SMM açıklamasını giriniz..."></textarea>
+
+            <label for="brut">BRÜT TUTAR (K.D.V. DAHİL)</label>
+            <small class="info-text">(Brüt tutar için AAÜT'de yazılı maktu tutarı veya ilamda hükmedilen tutarı girebilirsiniz.)</small>
+            <input type="text" id="brut" class="brut-input" inputmode="numeric" autocomplete="off" placeholder="0,00">
+
+            <div class="sonuc-panel">
+                <div class="sonuc-row">
+                    <span>MATRAH (K.D.V. HARİÇ)</span>
+                    <span id="res_matrah" class="value-box">0,00</span>
+                </div>
+                <div class="sonuc-row">
+                    <span>K.D.V. TUTARI</span>
+                    <span id="res_kdv" class="value-box">0,00</span>
+                </div>
+                <div id="row_tevkifat" class="sonuc-row hidden">
+                    <span id="tevkifat_label">TEVKİFAT</span>
+                    <span id="res_tevkifat" class="value-box">0,00</span>
+                </div>
+                <div id="row_stopaj" class="sonuc-row hidden">
+                    <span>STOPAJ KESİNTİSİ</span>
+                    <span id="res_stopaj" class="value-box">0,00</span>
+                </div>
+                <div class="sonuc-row sonuc-net-row">
+                    <strong class="net-label">NET TAHSİLAT</strong>
+                    <span id="res_net" class="value-box net-box">0,00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sutun no-print">
+            <h3 class="panel-title">SEÇENEKLER</h3>
+
+            <label for="kdvOran">K.D.V. ORANI (%)</label>
+            <small class="info-text">(Güncel K.D.V. oranını girebilirsiniz. Varsayılan K.D.V. oranı: %20)</small>
+            <input type="number" id="kdvOran" value="20" min="0" max="100" step="any">
+
+            <label for="kdvDurum">K.D.V. TEVKİFATI</label>
+            <small class="info-text">(Kamu kurumları ve banka gibi kurum ve şirket adına düzenlenen SMM'lerde tevkifat yapılması zorunlu tutulmuştur. Varsayılan tevkifat oranı: 5/10)</small>
+            <select id="kdvDurum">
+                <option value="yok">Tevkifat Yok</option>
+                <option value="var">Tevkifat Var</option>
+            </select>
+
+            <div id="tevkifatAyari" class="hidden">
+                <label for="tevkifatPay">TEVKİFAT PAYI</label>
+                <div class="flex-row">
+                    <input type="number" id="tevkifatPay" value="5" min="1" max="10" step="1" class="input-small">
+                    <span class="tevkifat-ayrac">/ 10</span>
+                </div>
+            </div>
+
+            <label for="stopajDurum">STOPAJ (G.V.) DURUMU</label>
+            <small class="info-text">(Kamu kurumları ile gelir veya kurumlar vergisi mükellefleri adına düzenlenecek SMM'lerde stopaj kesintisi yapılır. Varsayılan stopaj oranı: %20)</small>
+            <select id="stopajDurum">
+                <option value="yok">Stopajsız</option>
+                <option value="var">Stopajlı</option>
+            </select>
+
+            <div id="stopajAyari" class="hidden">
+                <label for="stopajOran">STOPAJ ORANI (%)</label>
+                <input type="number" id="stopajOran" value="20" min="0" max="100" step="any">
+            </div>
+
+            <div class="btn-group">
+                <button type="button" id="yazdirBtn" class="btn-print">YAZDIR</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tema-secici no-print">
+        <strong>CMYK Görünüm:</strong>
+        <button type="button" class="renk-dot" data-cmyk="c" title="Cyan (Camgöbeği)" aria-label="Cyan teması" aria-pressed="false">C</button>
+        <button type="button" class="renk-dot" data-cmyk="m" title="Magenta (Eflatun)" aria-label="Magenta teması" aria-pressed="false">M</button>
+        <button type="button" class="renk-dot" data-cmyk="y" title="Yellow (Sarı)" aria-label="Yellow teması" aria-pressed="false">Y</button>
+        <button type="button" class="renk-dot" data-cmyk="k" title="Key (Siyah)" aria-label="Siyah teması" aria-pressed="true">K</button>
+        <button type="button" id="darkBtn" class="btn-dark">Karanlık Mod</button>
+        <p class="uyari-metni">Uyarı: Bu hesaplama robotu bilgilendirme amaçlıdır. Sonuçların doğruluğunu garanti etmez.</p>
+    </div>
+</div>
+
+</body>
+</html>
